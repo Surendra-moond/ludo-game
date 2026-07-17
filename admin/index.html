@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ludo Admin — Wallet Panel</title>
+  <meta name="description" content="Admin dashboard for Ludo Game — manage wallets, KYC, withdrawals and users." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ═══════════════════════════════════════════════════════════
+       DESIGN TOKENS & RESET
+    ═══════════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #0b0f1a;
+      --bg2:         #111827;
+      --bg3:         #1a2235;
+      --glass:       rgba(255,255,255,0.04);
+      --glass-brd:   rgba(255,255,255,0.08);
+      --accent:      #6c63ff;
+      --accent2:     #a78bfa;
+      --green:       #10b981;
+      --red:         #ef4444;
+      --yellow:      #f59e0b;
+      --blue:        #3b82f6;
+      --text:        #e2e8f0;
+      --text2:       #94a3b8;
+      --text3:       #64748b;
+      --radius:      14px;
+      --radius-sm:   8px;
+      --shadow:      0 8px 32px rgba(0,0,0,0.5);
+      --transition:  0.22s cubic-bezier(.4,0,.2,1);
+    }
+
+    html { font-family: 'Inter', sans-serif; font-size: 14px; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+
+    /* ─── scrollbar ─── */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg2); }
+    ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 10px; }
+
+    /* ═══════════════════════════════════════════════════════════
+       LAYOUT
+    ═══════════════════════════════════════════════════════════ */
+    #app { display: flex; height: 100vh; }
+
+    /* ─── SIDEBAR ─── */
+    #sidebar {
+      width: 240px; flex-shrink: 0;
+      background: var(--bg2);
+      border-right: 1px solid var(--glass-brd);
+      display: flex; flex-direction: column;
+      padding: 24px 0;
+      position: relative; z-index: 10;
+    }
+    .sidebar-logo {
+      padding: 0 20px 24px;
+      display: flex; align-items: center; gap: 10px;
+      border-bottom: 1px solid var(--glass-brd);
+    }
+    .logo-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .logo-text { font-weight: 700; font-size: 15px; letter-spacing: -0.3px; }
+    .logo-text span { color: var(--accent2); }
+
+    .sidebar-nav { flex: 1; padding: 16px 12px; display: flex; flex-direction: column; gap: 2px; }
+    .nav-section-label {
+      font-size: 10px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 1px; color: var(--text3); padding: 12px 8px 4px;
+    }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: var(--radius-sm);
+      cursor: pointer; transition: all var(--transition);
+      color: var(--text2); font-weight: 500; font-size: 13.5px;
+      border: none; background: none; width: 100%; text-align: left;
+    }
+    .nav-item:hover { background: var(--glass); color: var(--text); }
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(108,99,255,0.25), rgba(167,139,250,0.1));
+      color: var(--accent2);
+      border-left: 2px solid var(--accent);
+    }
+    .nav-item .icon { font-size: 16px; width: 20px; text-align: center; }
+    .nav-badge {
+      margin-left: auto; background: var(--red);
+      color: #fff; font-size: 10px; font-weight: 700;
+      padding: 1px 6px; border-radius: 20px; min-width: 18px; text-align: center;
+    }
+
+    .sidebar-footer {
+      padding: 16px 12px 0;
+      border-top: 1px solid var(--glass-brd);
+    }
+    .admin-badge {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: var(--radius-sm);
+      background: var(--glass);
+    }
+    .admin-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; flex-shrink: 0;
+    }
+    .admin-info { flex: 1; min-width: 0; }
+    .admin-name { font-weight: 600; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .admin-role { font-size: 10.5px; color: var(--accent2); font-weight: 500; }
+    #logout-btn {
+      background: none; border: none; cursor: pointer;
+      color: var(--text3); font-size: 16px; padding: 4px;
+      transition: color var(--transition);
+    }
+    #logout-btn:hover { color: var(--red); }
+
+    /* ─── MAIN CONTENT ─── */
+    #main { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
+
+    /* ─── TOPBAR ─── */
+    #topbar {
+      background: var(--bg2); border-bottom: 1px solid var(--glass-brd);
+      padding: 16px 28px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 5;
+    }
+    .page-title { font-size: 18px; font-weight: 700; letter-spacing: -0.4px; }
+    .page-subtitle { font-size: 12px; color: var(--text2); margin-top: 1px; }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+    .refresh-btn {
+      background: var(--glass); border: 1px solid var(--glass-brd);
+      color: var(--text2); border-radius: var(--radius-sm);
+      padding: 8px 14px; cursor: pointer; font-size: 12.5px; font-weight: 500;
+      display: flex; align-items: center; gap: 6px; transition: all var(--transition);
+      font-family: inherit;
+    }
+    .refresh-btn:hover { background: var(--bg3); color: var(--text); }
+
+    /* ─── PAGE CONTENT ─── */
+    #content { flex: 1; padding: 28px; }
+
+    /* ═══════════════════════════════════════════════════════════
+       VIEWS
+    ═══════════════════════════════════════════════════════════ */
+    .view { display: none; animation: fadeIn 0.25s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform: none; } }
+
+    /* ─── LOGIN ─── */
+    #login-overlay {
+      position: fixed; inset: 0; z-index: 100;
+      background: radial-gradient(ellipse at 30% 20%, rgba(108,99,255,0.15) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 80%, rgba(167,139,250,0.1) 0%, transparent 50%),
+                  var(--bg);
+      display: flex; align-items: center; justify-content: center;
+    }
+    #login-overlay.hidden { display: none; }
+    .login-card {
+      background: var(--bg2); border: 1px solid var(--glass-brd);
+      border-radius: 20px; padding: 44px 40px; width: 400px; max-width: 95vw;
+      box-shadow: var(--shadow), 0 0 60px rgba(108,99,255,0.1);
+    }
+    .login-logo { text-align: center; margin-bottom: 32px; }
+    .login-logo .logo-icon { width: 52px; height: 52px; font-size: 26px; margin: 0 auto 12px; border-radius: 14px; }
+    .login-logo h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+    .login-logo p { color: var(--text2); font-size: 13px; margin-top: 4px; }
+
+    /* ═══════════════════════════════════════════════════════════
+       FORM ELEMENTS
+    ═══════════════════════════════════════════════════════════ */
+    .form-group { margin-bottom: 16px; }
+    .form-label { display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px; }
+    .form-input, .form-select, .form-textarea {
+      width: 100%; padding: 11px 14px;
+      background: var(--bg3); border: 1px solid var(--glass-brd);
+      border-radius: var(--radius-sm); color: var(--text);
+      font-family: inherit; font-size: 13.5px;
+      transition: border-color var(--transition);
+      outline: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(108,99,255,0.15);
+    }
+    .form-select option { background: var(--bg2); }
+    .form-textarea { resize: vertical; min-height: 80px; }
+
+    /* ═══════════════════════════════════════════════════════════
+       BUTTONS
+    ═══════════════════════════════════════════════════════════ */
+    .btn {
+      padding: 10px 18px; border-radius: var(--radius-sm);
+      border: none; cursor: pointer; font-family: inherit;
+      font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all var(--transition); position: relative;
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #5b52e0);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(108,99,255,0.3);
+    }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(108,99,255,0.4); }
+    .btn-success { background: var(--green); color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #059669; }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #dc2626; }
+    .btn-ghost {
+      background: var(--glass); border: 1px solid var(--glass-brd); color: var(--text2);
+    }
+    .btn-ghost:hover:not(:disabled) { background: var(--bg3); color: var(--text); }
+    .btn-sm { padding: 6px 12px; font-size: 12px; }
+    .btn-full { width: 100%; justify-content: center; }
+
+    /* ═══════════════════════════════════════════════════════════
+       CARDS & GRID
+    ═══════════════════════════════════════════════════════════ */
+    .card {
+      background: var(--bg2); border: 1px solid var(--glass-brd);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .card-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .card-subtitle { font-size: 11.5px; color: var(--text2); margin-top: -12px; margin-bottom: 16px; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-card {
+      background: var(--bg2); border: 1px solid var(--glass-brd);
+      border-radius: var(--radius); padding: 20px 22px;
+      display: flex; align-items: flex-start; gap: 14px;
+      transition: transform var(--transition), box-shadow var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .stat-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--card-color, var(--accent)) 0%, transparent 100%);
+      opacity: 0.04; pointer-events: none;
+    }
+    .stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+    .stat-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+      background: rgba(255,255,255,0.06);
+    }
+    .stat-body { flex: 1; }
+    .stat-label { font-size: 11.5px; color: var(--text2); font-weight: 500; margin-bottom: 4px; }
+    .stat-value { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+    .stat-change { font-size: 11px; color: var(--text3); margin-top: 3px; }
+
+    /* ═══════════════════════════════════════════════════════════
+       TABLES
+    ═══════════════════════════════════════════════════════════ */
+    .table-wrap { overflow-x: auto; border-radius: var(--radius-sm); }
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      text-align: left; padding: 10px 14px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;
+      color: var(--text3); background: var(--bg3); border-bottom: 1px solid var(--glass-brd);
+    }
+    td {
+      padding: 11px 14px; font-size: 13px; color: var(--text);
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      vertical-align: middle;
+    }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    .truncate { max-width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+
+    /* ═══════════════════════════════════════════════════════════
+       BADGES
+    ═══════════════════════════════════════════════════════════ */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 20px;
+      font-size: 11px; font-weight: 600;
+    }
+    .badge::before { content:''; width:5px; height:5px; border-radius:50%; background:currentColor; }
+    .badge-green { background: rgba(16,185,129,0.15); color: var(--green); }
+    .badge-red   { background: rgba(239,68,68,0.15);  color: var(--red); }
+    .badge-yellow{ background: rgba(245,158,11,0.15); color: var(--yellow); }
+    .badge-blue  { background: rgba(59,130,246,0.15); color: var(--blue); }
+    .badge-purple{ background: rgba(108,99,255,0.15); color: var(--accent2); }
+    .badge-gray  { background: rgba(100,116,139,0.15);color: var(--text3); }
+
+    /* ═══════════════════════════════════════════════════════════
+       SEARCH BAR
+    ═══════════════════════════════════════════════════════════ */
+    .search-row { display: flex; gap: 10px; margin-bottom: 20px; }
+    .search-wrap { flex: 1; position: relative; }
+    .search-wrap input { padding-left: 38px; }
+    .search-wrap .search-icon {
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      color: var(--text3); font-size: 16px; pointer-events: none;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       PAGINATION
+    ═══════════════════════════════════════════════════════════ */
+    .pagination {
+      display: flex; align-items: center; justify-content: center;
+      gap: 6px; margin-top: 20px;
+    }
+    .page-btn {
+      width: 32px; height: 32px; border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-brd); background: var(--glass);
+      color: var(--text2); cursor: pointer; font-family: inherit; font-size: 12.5px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+    .page-btn:hover:not(:disabled) { background: var(--bg3); color: var(--text); }
+    .page-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .page-info { font-size: 12px; color: var(--text2); padding: 0 8px; }
+
+    /* ═══════════════════════════════════════════════════════════
+       MODAL
+    ═══════════════════════════════════════════════════════════ */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(0,0,0,0.7); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.hidden { display: none; }
+    .modal {
+      background: var(--bg2); border: 1px solid var(--glass-brd);
+      border-radius: 18px; width: 520px; max-width: 100%; max-height: 90vh;
+      overflow-y: auto; box-shadow: var(--shadow);
+      animation: modalIn 0.2s cubic-bezier(.4,0,.2,1);
+    }
+    @keyframes modalIn { from { opacity:0; transform:scale(.96) translateY(10px); } to { opacity:1; transform:none; } }
+    .modal-header {
+      padding: 22px 24px 0;
+      display: flex; align-items: flex-start; justify-content: space-between;
+    }
+    .modal-title { font-size: 16px; font-weight: 700; }
+    .modal-close {
+      background: none; border: none; color: var(--text3);
+      cursor: pointer; font-size: 22px; line-height: 1; transition: color var(--transition);
+    }
+    .modal-close:hover { color: var(--text); }
+    .modal-body { padding: 20px 24px; }
+    .modal-footer {
+      padding: 0 24px 22px;
+      display: flex; justify-content: flex-end; gap: 10px;
+    }
+
+    /* ─── Wallet Detail in Modal ─── */
+    .wallet-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 12px; margin-bottom: 20px;
+    }
+    .wallet-chip {
+      background: var(--bg3); border: 1px solid var(--glass-brd);
+      border-radius: var(--radius-sm); padding: 14px;
+    }
+    .wallet-chip .label { font-size: 11px; color: var(--text3); font-weight: 600; margin-bottom: 4px; }
+    .wallet-chip .value { font-size: 18px; font-weight: 700; color: var(--text); }
+
+    /* ─── Two-col actions ─── */
+    .action-tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+    .action-tab {
+      flex: 1; padding: 8px; border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-brd); background: var(--glass);
+      color: var(--text2); cursor: pointer; text-align: center;
+      font-family: inherit; font-size: 12.5px; font-weight: 600;
+      transition: all var(--transition);
+    }
+    .action-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* ─── Alert ─── */
+    .alert { padding: 11px 14px; border-radius: var(--radius-sm); margin-bottom: 16px; font-size: 13px; font-weight: 500; }
+    .alert-error { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.25); color: #fca5a5; }
+    .alert-success { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.25); color: #6ee7b7; }
+
+    /* ─── Loading skeleton ─── */
+    .skeleton { background: linear-gradient(90deg, var(--bg3) 25%, var(--bg2) 50%, var(--bg3) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; border-radius: var(--radius-sm); }
+    @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+    /* ─── Empty state ─── */
+    .empty-state { text-align: center; padding: 52px 20px; color: var(--text3); }
+    .empty-state .empty-icon { font-size: 42px; margin-bottom: 12px; }
+    .empty-state p { font-size: 13.5px; }
+
+    /* ─── Toast ─── */
+    #toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 200; display: flex; flex-direction: column; gap: 8px; }
+    .toast {
+      background: var(--bg2); border: 1px solid var(--glass-brd);
+      border-radius: var(--radius-sm); padding: 12px 16px;
+      font-size: 13px; font-weight: 500; box-shadow: var(--shadow);
+      animation: toastIn 0.25s ease;
+      display: flex; align-items: center; gap: 10px; min-width: 260px;
+    }
+    @keyframes toastIn { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:none; } }
+    .toast-success { border-left: 3px solid var(--green); }
+    .toast-error   { border-left: 3px solid var(--red); }
+
+    /* ─── Doc preview ─── */
+    .doc-preview { border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--glass-brd); margin: 12px 0; max-height: 220px; display: flex; align-items: center; justify-content: center; background: var(--bg3); }
+    .doc-preview img { max-width: 100%; max-height: 220px; object-fit: contain; }
+    .doc-preview a { color: var(--accent2); font-size: 13px; text-decoration: none; padding: 24px; display: block; }
+    .doc-preview a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN OVERLAY -->
+<div id="login-overlay">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-icon">🎲</div>
+      <h1>Ludo Admin</h1>
+      <p>Sign in to manage the platform</p>
+    </div>
+    <div id="login-alert"></div>
+    <form id="login-form">
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input id="login-username" class="form-input" type="text" placeholder="admin" required autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input id="login-password" class="form-input" type="password" placeholder="••••••••" required autocomplete="current-password" />
+      </div>
+      <button id="login-btn" class="btn btn-primary btn-full" type="submit" style="margin-top:8px;">
+        Sign In →
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" style="display:none;">
+  <!-- SIDEBAR -->
+  <nav id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🎲</div>
+      <div class="logo-text">Ludo <span>Admin</span></div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <button class="nav-item active" data-view="dashboard" id="nav-dashboard">
+        <span class="icon">📊</span> Dashboard
+      </button>
+
+      <div class="nav-section-label">Management</div>
+      <button class="nav-item" data-view="users" id="nav-users">
+        <span class="icon">👥</span> Users
+      </button>
+      <button class="nav-item" data-view="withdrawals" id="nav-withdrawals">
+        <span class="icon">💸</span> Withdrawals
+        <span class="nav-badge" id="withdrawal-badge" style="display:none;">0</span>
+      </button>
+      <button class="nav-item" data-view="kyc" id="nav-kyc">
+        <span class="icon">🪪</span> KYC
+        <span class="nav-badge" id="kyc-badge" style="display:none;">0</span>
+      </button>
+
+      <div class="nav-section-label">Finance</div>
+      <button class="nav-item" data-view="transactions" id="nav-transactions">
+        <span class="icon">📋</span> Transactions
+      </button>
+      <button class="nav-item" data-view="deposits" id="nav-deposits">
+        <span class="icon">💳</span> Deposits
+      </button>
+    </div>
+    <div class="sidebar-footer">
+      <div class="admin-badge">
+        <div class="admin-avatar" id="admin-avatar">A</div>
+        <div class="admin-info">
+          <div class="admin-name" id="admin-username">Admin</div>
+          <div class="admin-role" id="admin-role">Loading…</div>
+        </div>
+        <button id="logout-btn" title="Logout">⏻</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div id="main">
+    <div id="topbar">
+      <div>
+        <div class="page-title" id="page-title">Dashboard</div>
+        <div class="page-subtitle" id="page-subtitle">Platform overview & key metrics</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="refresh-btn" id="refresh-btn">⟳ Refresh</button>
+      </div>
+    </div>
+
+    <div id="content">
+
+      <!-- ═══ DASHBOARD ═══ -->
+      <div class="view active" id="view-dashboard">
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat-card" style="--card-color:var(--blue)"><div class="stat-icon">👥</div><div class="stat-body"><div class="stat-label">Total Users</div><div class="stat-value" id="stat-users">—</div></div></div>
+          <div class="stat-card" style="--card-color:var(--green)"><div class="stat-icon">💰</div><div class="stat-body"><div class="stat-label">Total Deposits</div><div class="stat-value" id="stat-deposits">—</div></div></div>
+          <div class="stat-card" style="--card-color:var(--red)"><div class="stat-icon">💸</div><div class="stat-body"><div class="stat-label">Total Withdrawals</div><div class="stat-value" id="stat-withdrawals">—</div></div></div>
+          <div class="stat-card" style="--card-color:var(--accent)"><div class="stat-icon">📋</div><div class="stat-body"><div class="stat-label">Total Transactions</div><div class="stat-value" id="stat-txns">—</div></div></div>
+          <div class="stat-card" style="--card-color:var(--yellow)"><div class="stat-icon">⏳</div><div class="stat-body"><div class="stat-label">Pending Withdrawals</div><div class="stat-value" id="stat-pw">—</div></div></div>
+          <div class="stat-card" style="--card-color:var(--accent2)"><div class="stat-icon">🪪</div><div class="stat-body"><div class="stat-label">Pending KYC</div><div class="stat-value" id="stat-pk">—</div></div></div>
+        </div>
+        <div class="card">
+          <div class="card-title">⚡ Recent Transactions</div>
+          <div class="table-wrap"><table id="recent-tx-table"><thead><tr><th>ID</th><th>User</th><th>Type</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody id="recent-tx-body"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- ═══ USERS ═══ -->
+      <div class="view" id="view-users">
+        <div class="search-row">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input id="user-search-input" class="form-input" placeholder="Search by email or username…" />
+          </div>
+          <button class="btn btn-primary" id="user-search-btn">Search</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Username</th><th>Email</th><th>Role</th><th>Joined</th><th>Actions</th></tr></thead>
+              <tbody id="users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ WITHDRAWALS ═══ -->
+      <div class="view" id="view-withdrawals">
+        <div class="search-row" style="margin-bottom:16px;">
+          <select id="withdrawal-status-filter" class="form-select" style="max-width:180px;">
+            <option value="">All Statuses</option>
+            <option value="pending" selected>Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+            <option value="completed">Completed</option>
+          </select>
+          <button class="btn btn-ghost" id="withdrawal-filter-btn">Filter</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>User ID</th><th>Amount</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+              <tbody id="withdrawals-tbody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="withdrawal-pagination"></div>
+        </div>
+      </div>
+
+      <!-- ═══ KYC ═══ -->
+      <div class="view" id="view-kyc">
+        <div class="search-row" style="margin-bottom:16px;">
+          <select id="kyc-status-filter" class="form-select" style="max-width:180px;">
+            <option value="">All Statuses</option>
+            <option value="pending" selected>Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <button class="btn btn-ghost" id="kyc-filter-btn">Filter</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>User ID</th><th>Doc Type</th><th>Doc Number</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+              <tbody id="kyc-tbody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="kyc-pagination"></div>
+        </div>
+      </div>
+
+      <!-- ═══ TRANSACTIONS ═══ -->
+      <div class="view" id="view-transactions">
+        <div class="search-row" style="margin-bottom:16px;">
+          <select id="tx-type-filter" class="form-select" style="max-width:200px;">
+            <option value="">All Types</option>
+            <option value="deposit">Deposit</option>
+            <option value="withdraw">Withdraw</option>
+            <option value="winning">Winning</option>
+            <option value="game_entry">Game Entry</option>
+            <option value="bonus">Bonus</option>
+            <option value="admin_credit">Admin Credit</option>
+            <option value="admin_debit">Admin Debit</option>
+            <option value="refund">Refund</option>
+          </select>
+          <button class="btn btn-ghost" id="tx-filter-btn">Filter</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Txn ID</th><th>User</th><th>Type</th><th>Amount</th><th>Status</th><th>Description</th><th>Date</th></tr></thead>
+              <tbody id="tx-tbody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="tx-pagination"></div>
+        </div>
+      </div>
+
+      <!-- ═══ DEPOSITS ═══ -->
+      <div class="view" id="view-deposits">
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Txn ID</th><th>User</th><th>Amount</th><th>Status</th><th>Razorpay Order</th><th>Date</th></tr></thead>
+              <tbody id="deposits-tbody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="deposits-pagination"></div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ═══ MODALS ═══ -->
+
+<!-- User Wallet Modal -->
+<div class="modal-overlay hidden" id="user-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="user-modal-name">User Details</div>
+        <div style="font-size:12px;color:var(--text3);margin-top:3px;" id="user-modal-id"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal('user-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="wallet-grid" id="user-wallet-grid">
+        <div class="wallet-chip"><div class="label">Main Balance</div><div class="value" id="wm-balance">—</div></div>
+        <div class="wallet-chip"><div class="label">Winning Balance</div><div class="value" id="wm-winning">—</div></div>
+        <div class="wallet-chip"><div class="label">Bonus Balance</div><div class="value" id="wm-bonus">—</div></div>
+        <div class="wallet-chip"><div class="label">KYC Status</div><div class="value" id="wm-kyc">—</div></div>
+      </div>
+      <div id="user-modal-alert"></div>
+      <div class="action-tabs">
+        <button class="action-tab active" data-tab="credit" id="tab-credit" onclick="switchTab('credit')">💰 Credit</button>
+        <button class="action-tab" data-tab="debit" id="tab-debit" onclick="switchTab('debit')">💸 Debit</button>
+      </div>
+      <div id="tab-credit-form">
+        <div class="form-group">
+          <label class="form-label">Amount (₹)</label>
+          <input id="credit-amount" class="form-input" type="number" min="0.01" step="0.01" placeholder="100.00" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Reason</label>
+          <input id="credit-reason" class="form-input" type="text" placeholder="Admin adjustment…" maxlength="500" />
+        </div>
+        <button class="btn btn-success btn-full" id="credit-btn" onclick="doCredit()">Credit Balance</button>
+      </div>
+      <div id="tab-debit-form" style="display:none;">
+        <div class="form-group">
+          <label class="form-label">Amount (₹)</label>
+          <input id="debit-amount" class="form-input" type="number" min="0.01" step="0.01" placeholder="100.00" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Reason</label>
+          <input id="debit-reason" class="form-input" type="text" placeholder="Penalty / correction…" maxlength="500" />
+        </div>
+        <button class="btn btn-danger btn-full" id="debit-btn" onclick="doDebit()">Debit Balance</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KYC Review Modal -->
+<div class="modal-overlay hidden" id="kyc-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">KYC Review</div>
+      <button class="modal-close" onclick="closeModal('kyc-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+        <div><div class="form-label">Document Type</div><div style="font-weight:600;" id="kyc-doc-type">—</div></div>
+        <div><div class="form-label">Document Number</div><div style="font-weight:600;" id="kyc-doc-num">—</div></div>
+      </div>
+      <div class="form-label">Document Preview</div>
+      <div class="doc-preview" id="kyc-doc-preview"></div>
+      <div class="form-group" style="margin-top:12px;">
+        <label class="form-label">Reason (optional)</label>
+        <textarea id="kyc-reason" class="form-textarea" placeholder="Rejection reason or approval note…"></textarea>
+      </div>
+      <div id="kyc-modal-alert"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" id="kyc-reject-btn" onclick="doKYCAction('reject')">✕ Reject</button>
+      <button class="btn btn-success" id="kyc-approve-btn" onclick="doKYCAction('approve')">✓ Approve</button>
+    </div>
+  </div>
+</div>
+
+<!-- Withdrawal Review Modal -->
+<div class="modal-overlay hidden" id="wd-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Review Withdrawal</div>
+      <button class="modal-close" onclick="closeModal('wd-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+        <div><div class="form-label">Amount</div><div style="font-size:20px;font-weight:700;" id="wd-amount">—</div></div>
+        <div><div class="form-label">Current Status</div><div id="wd-status-badge">—</div></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Reason (optional)</label>
+        <textarea id="wd-reason" class="form-textarea" placeholder="Rejection reason or note…"></textarea>
+      </div>
+      <div id="wd-modal-alert"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" id="wd-reject-btn" onclick="doWDAction('rejected')">✕ Reject</button>
+      <button class="btn btn-success" id="wd-approve-btn" onclick="doWDAction('approved')">✓ Approve</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   CONFIG
+════════════════════════════════════════════════════════════ */
+const API = '/api/v1';
+let TOKEN = localStorage.getItem('admin_token') || '';
+let currentUserId = null;
+let currentKYCId = null;
+let currentWDId = null;
+let txPage = 1, wdPage = 1, kycPage = 1, depPage = 1;
+
+/* ════════════════════════════════════════════════════════════
+   UTILITIES
+════════════════════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+const rupees = n => '₹' + parseFloat(n).toLocaleString('en-IN', {minimumFractionDigits:2});
+const shortId = id => id ? id.slice(0,8)+'…' : '—';
+const fmtDate = d => d ? new Date(d).toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '—';
+
+function statusBadge(status) {
+  const map = {
+    success:'badge-green', approved:'badge-green', completed:'badge-green',
+    pending:'badge-yellow', processing:'badge-blue',
+    failed:'badge-red', rejected:'badge-red', cancelled:'badge-red',
+    user:'badge-gray', admin:'badge-purple', super_admin:'badge-purple',
+  };
+  const cls = map[status] || 'badge-gray';
+  return `<span class="badge ${cls}">${status ?? '—'}</span>`;
+}
+
+function typeBadge(type) {
+  const map = {deposit:'badge-green',withdraw:'badge-red',winning:'badge-blue',game_entry:'badge-yellow',bonus:'badge-purple',admin_credit:'badge-green',admin_debit:'badge-red',refund:'badge-blue'};
+  return `<span class="badge ${map[type]||'badge-gray'}">${type}</span>`;
+}
+
+function showToast(msg, type='success') {
+  const tc = $('toast-container');
+  const t = document.createElement('div');
+  t.className = `toast toast-${type}`;
+  t.innerHTML = `<span>${type==='success'?'✓':'✕'}</span> ${msg}`;
+  tc.appendChild(t);
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transform='translateX(20px)'; t.style.transition='all 0.3s'; setTimeout(()=>t.remove(),300); }, 3500);
+}
+
+function showAlert(containerId, msg, type='error') {
+  $(containerId).innerHTML = `<div class="alert alert-${type}">${msg}</div>`;
+  setTimeout(()=>{ if($(containerId)) $(containerId).innerHTML=''; }, 4000);
+}
+
+function closeModal(id) { $(id).classList.add('hidden'); }
+function openModal(id) { $(id).classList.remove('hidden'); }
+
+async function api(method, path, body=null) {
+  const opts = {
+    method, headers: { 'Authorization': `Bearer ${TOKEN}`, 'Content-Type': 'application/json' }
+  };
+  if (body) opts.body = JSON.stringify(body);
+  const r = await fetch(API + path, opts);
+  if (r.status === 401) { logout(); throw new Error('Unauthorized'); }
+  if (!r.ok) {
+    const e = await r.json().catch(()=>({detail:'Unknown error'}));
+    throw new Error(e.detail || JSON.stringify(e));
+  }
+  if (r.status === 204) return null;
+  return r.json();
+}
+
+/* ════════════════════════════════════════════════════════════
+   AUTH
+════════════════════════════════════════════════════════════ */
+$('login-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = $('login-btn');
+  btn.disabled = true; btn.textContent = 'Signing in…';
+  try {
+    const fd = new URLSearchParams();
+    fd.append('username', $('login-username').value.trim());
+    fd.append('password', $('login-password').value);
+    const r = await fetch(API + '/auth/login', { method:'POST', body: fd });
+    if (!r.ok) { const e=await r.json(); throw new Error(e.detail||'Login failed'); }
+    const data = await r.json();
+    TOKEN = data.access_token;
+    localStorage.setItem('admin_token', TOKEN);
+    initApp();
+  } catch(err) {
+    showAlert('login-alert', err.message);
+  } finally {
+    btn.disabled=false; btn.textContent='Sign In →';
+  }
+});
+
+function logout() {
+  localStorage.removeItem('admin_token'); TOKEN='';
+  $('app').style.display='none';
+  $('login-overlay').classList.remove('hidden');
+}
+
+$('logout-btn').addEventListener('click', logout);
+
+/* ════════════════════════════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════════════════════════════ */
+const VIEWS = {
+  dashboard: { title:'Dashboard', sub:'Platform overview & key metrics' },
+  users:     { title:'Users', sub:'Search and manage user accounts' },
+  withdrawals:{ title:'Withdrawals', sub:'Review and process withdrawal requests' },
+  kyc:       { title:'KYC Verification', sub:'Review user identity documents' },
+  transactions:{ title:'All Transactions', sub:'Full transaction history' },
+  deposits:  { title:'Deposits', sub:'All deposit transactions' },
+};
+
+document.querySelectorAll('.nav-item[data-view]').forEach(btn => {
+  btn.addEventListener('click', () => navigateTo(btn.dataset.view));
+});
+
+function navigateTo(view) {
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelector(`[data-view="${view}"]`)?.classList.add('active');
+  $(`view-${view}`)?.classList.add('active');
+  $('page-title').textContent = VIEWS[view]?.title || view;
+  $('page-subtitle').textContent = VIEWS[view]?.sub || '';
+  loadView(view);
+}
+
+function loadView(view) {
+  switch(view) {
+    case 'dashboard': loadDashboard(); break;
+    case 'users': break;
+    case 'withdrawals': wdPage=1; loadWithdrawals(); break;
+    case 'kyc': kycPage=1; loadKYC(); break;
+    case 'transactions': txPage=1; loadTransactions(); break;
+    case 'deposits': depPage=1; loadDeposits(); break;
+  }
+}
+
+$('refresh-btn').addEventListener('click', () => {
+  const active = document.querySelector('.view.active');
+  if (active) loadView(active.id.replace('view-',''));
+});
+
+/* ════════════════════════════════════════════════════════════
+   DASHBOARD
+════════════════════════════════════════════════════════════ */
+async function loadDashboard() {
+  try {
+    const s = await api('GET', '/admin/wallet/statistics');
+    $('stat-users').textContent = s.users.toLocaleString();
+    $('stat-deposits').textContent = rupees(s.deposits);
+    $('stat-withdrawals').textContent = rupees(s.withdrawals);
+    $('stat-txns').textContent = s.transactions.toLocaleString();
+    $('stat-pw').textContent = s.pending_withdrawals;
+    $('stat-pk').textContent = s.pending_kyc;
+    // Update badges
+    if (s.pending_withdrawals > 0) { $('withdrawal-badge').textContent=s.pending_withdrawals; $('withdrawal-badge').style.display=''; }
+    if (s.pending_kyc > 0) { $('kyc-badge').textContent=s.pending_kyc; $('kyc-badge').style.display=''; }
+    // Recent transactions
+    const tbody = $('recent-tx-body');
+    if (!s.recent_transactions?.length) {
+      tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">📭</div><p>No transactions yet</p></div></td></tr>`;
+    } else {
+      tbody.innerHTML = s.recent_transactions.map(t => `
+        <tr>
+          <td><span class="truncate" title="${t.transaction_id}">${shortId(t.transaction_id)}</span></td>
+          <td><span class="truncate" title="${t.user_id}">${shortId(t.user_id)}</span></td>
+          <td>${typeBadge(t.type)}</td>
+          <td style="font-weight:600;">${rupees(t.amount)}</td>
+          <td>${statusBadge(t.status)}</td>
+          <td style="color:var(--text2);">${fmtDate(t.created_at)}</td>
+        </tr>`).join('');
+    }
+  } catch(err) { showToast('Failed to load stats: '+err.message,'error'); }
+}
+
+/* ════════════════════════════════════════════════════════════
+   USERS
+════════════════════════════════════════════════════════════ */
+$('user-search-btn').addEventListener('click', searchUsers);
+$('user-search-input').addEventListener('keydown', e => { if(e.key==='Enter') searchUsers(); });
+
+async function searchUsers() {
+  const q = $('user-search-input').value.trim();
+  if (!q) return;
+  const tbody = $('users-tbody');
+  tbody.innerHTML = `<tr><td colspan="5"><div class="skeleton" style="height:40px;"></div></td></tr>`;
+  try {
+    const users = await api('GET', `/admin/wallet/users?q=${encodeURIComponent(q)}`);
+    if (!users.length) {
+      tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><div class="empty-icon">🔍</div><p>No users found</p></div></td></tr>`;
+      return;
+    }
+    tbody.innerHTML = users.map(u => `
+      <tr>
+        <td><strong>@${u.username}</strong></td>
+        <td style="color:var(--text2);">${u.email}</td>
+        <td>${statusBadge(u.role)}</td>
+        <td style="color:var(--text2);">${fmtDate(u.created_at)}</td>
+        <td><button class="btn btn-ghost btn-sm" onclick="openUserModal('${u.id}','${u.username}')">👁 View Wallet</button></td>
+      </tr>`).join('');
+  } catch(err) { showToast(err.message,'error'); }
+}
+
+async function openUserModal(userId, username) {
+  currentUserId = userId;
+  $('user-modal-name').textContent = `@${username}`;
+  $('user-modal-id').textContent = userId;
+  $('wm-balance').textContent='Loading…';
+  $('wm-winning').textContent='';
+  $('wm-bonus').textContent='';
+  $('wm-kyc').textContent='';
+  openModal('user-modal');
+  try {
+    const d = await api('GET', `/admin/wallet/users/${userId}`);
+    $('wm-balance').textContent = rupees(d.balance);
+    $('wm-winning').textContent = rupees(d.winning_balance);
+    $('wm-bonus').textContent = rupees(d.bonus_balance);
+    $('wm-kyc').innerHTML = statusBadge(d.kyc_status || 'none');
+  } catch(err) { showToast(err.message,'error'); }
+}
+
+function switchTab(tab) {
+  ['credit','debit'].forEach(t => {
+    $(`tab-${t}`).classList.toggle('active', t===tab);
+    $(`tab-${t}-form`).style.display = t===tab?'':'none';
+  });
+}
+
+async function doCredit() {
+  const amount = parseFloat($('credit-amount').value);
+  const desc = $('credit-reason').value.trim();
+  if (!amount || amount<=0) return showAlert('user-modal-alert','Enter a valid amount.');
+  if (!desc) return showAlert('user-modal-alert','Please enter a reason.');
+  $('credit-btn').disabled=true;
+  try {
+    await api('POST', `/admin/wallet/users/${currentUserId}/credit`, { amount, description:desc });
+    showToast(`₹${amount} credited successfully`,'success');
+    openUserModal(currentUserId, $('user-modal-name').textContent.replace('@',''));
+    $('credit-amount').value=''; $('credit-reason').value='';
+  } catch(err) { showAlert('user-modal-alert', err.message); }
+  finally { $('credit-btn').disabled=false; }
+}
+
+async function doDebit() {
+  const amount = parseFloat($('debit-amount').value);
+  const desc = $('debit-reason').value.trim();
+  if (!amount || amount<=0) return showAlert('user-modal-alert','Enter a valid amount.');
+  if (!desc) return showAlert('user-modal-alert','Please enter a reason.');
+  $('debit-btn').disabled=true;
+  try {
+    await api('POST', `/admin/wallet/users/${currentUserId}/debit`, { amount, description:desc });
+    showToast(`₹${amount} debited successfully`,'success');
+    openUserModal(currentUserId, $('user-modal-name').textContent.replace('@',''));
+    $('debit-amount').value=''; $('debit-reason').value='';
+  } catch(err) { showAlert('user-modal-alert', err.message); }
+  finally { $('debit-btn').disabled=false; }
+}
+
+/* ════════════════════════════════════════════════════════════
+   WITHDRAWALS
+════════════════════════════════════════════════════════════ */
+$('withdrawal-filter-btn').addEventListener('click', () => { wdPage=1; loadWithdrawals(); });
+
+async function loadWithdrawals() {
+  const status = $('withdrawal-status-filter').value;
+  const qp = `page=${wdPage}&page_size=20${status?'&status='+status:''}`;
+  const tbody = $('withdrawals-tbody');
+  tbody.innerHTML = `<tr><td colspan="6"><div class="skeleton" style="height:200px;"></div></td></tr>`;
+  try {
+    const data = await api('GET', `/admin/wallet/withdrawals?${qp}`);
+    if (!data.items.length) {
+      tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">💸</div><p>No withdrawals found</p></div></td></tr>`;
+    } else {
+      tbody.innerHTML = data.items.map(w => `
+        <tr>
+          <td><span class="truncate" title="${w.id}">${shortId(w.id)}</span></td>
+          <td><span class="truncate" title="${w.user_id}">${shortId(w.user_id)}</span></td>
+          <td style="font-weight:700;">${rupees(w.amount)}</td>
+          <td>${statusBadge(w.status)}</td>
+          <td style="color:var(--text2);">${fmtDate(w.created_at)}</td>
+          <td>${w.status==='pending'?`<button class="btn btn-ghost btn-sm" onclick="openWDModal('${w.id}',${w.amount},'${w.status}')">⚖ Review</button>`:'<span style="color:var(--text3);font-size:12px;">Reviewed</span>'}</td>
+        </tr>`).join('');
+    }
+    renderPagination('withdrawal-pagination', wdPage, Math.ceil(data.total/20), p=>{ wdPage=p; loadWithdrawals(); });
+  } catch(err) { showToast(err.message,'error'); }
+}
+
+function openWDModal(id, amount, status) {
+  currentWDId=id;
+  $('wd-amount').textContent = rupees(amount);
+  $('wd-status-badge').innerHTML = statusBadge(status);
+  $('wd-reason').value='';
+  $('wd-modal-alert').innerHTML='';
+  openModal('wd-modal');
+}
+
+async function doWDAction(action) {
+  const reason = $('wd-reason').value.trim() || null;
+  const btn = action==='approved' ? $('wd-approve-btn') : $('wd-reject-btn');
+  btn.disabled=true;
+  try {
+    await api('POST', `/admin/wallet/withdrawals/${currentWDId}/${action}`, { reason });
+    showToast(`Withdrawal ${action}`,'success');
+    closeModal('wd-modal');
+    loadWithdrawals();
+  } catch(err) { showAlert('wd-modal-alert', err.message); }
+  finally { btn.disabled=false; }
+}
+
+/* ════════════════════════════════════════════════════════════
+   KYC
+════════════════════════════════════════════════════════════ */
+$('kyc-filter-btn').addEventListener('click', () => { kycPage=1; loadKYC(); });
+
+async function loadKYC() {
+  const status = $('kyc-status-filter').value;
+  const qp = `page=${kycPage}&page_size=20${status?'&status='+status:''}`;
+  const tbody = $('kyc-tbody');
+  tbody.innerHTML = `<tr><td colspan="7"><div class="skeleton" style="height:200px;"></div></td></tr>`;
+  try {
+    const data = await api('GET', `/admin/kyc?${qp}`);
+    if (!data.items.length) {
+      tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="empty-icon">🪪</div><p>No KYC requests found</p></div></td></tr>`;
+    } else {
+      tbody.innerHTML = data.items.map(k => `
+        <tr>
+          <td><span class="truncate" title="${k.id}">${shortId(k.id)}</span></td>
+          <td><span class="truncate" title="${k.user_id}">${shortId(k.user_id)}</span></td>
+          <td>${k.document_type}</td>
+          <td style="font-family:monospace;letter-spacing:1px;">${k.document_number}</td>
+          <td>${statusBadge(k.status)}</td>
+          <td style="color:var(--text2);">${fmtDate(k.created_at)}</td>
+          <td>${k.status==='pending'?`<button class="btn btn-ghost btn-sm" onclick="openKYCModal('${k.id}','${k.document_type}','${k.document_number}','${k.document_url}')">⚖ Review</button>`:'<span style="color:var(--text3);font-size:12px;">Reviewed</span>'}</td>
+        </tr>`).join('');
+    }
+    renderPagination('kyc-pagination', kycPage, Math.ceil(data.total/20), p=>{ kycPage=p; loadKYC(); });
+  } catch(err) { showToast(err.message,'error'); }
+}
+
+function openKYCModal(id, docType, docNum, docUrl) {
+  currentKYCId=id;
+  $('kyc-doc-type').textContent = docType.toUpperCase();
+  $('kyc-doc-num').textContent = docNum;
+  $('kyc-reason').value='';
+  $('kyc-modal-alert').innerHTML='';
+  const preview = $('kyc-doc-preview');
+  const isImg = /\.(jpg|jpeg|png|webp|gif)$/i.test(docUrl);
+  preview.innerHTML = isImg
+    ? `<img src="${docUrl}" alt="Document" />`
+    : `<a href="${docUrl}" target="_blank">📄 Open Document →</a>`;
+  openModal('kyc-modal');
+}
+
+async function doKYCAction(action) {
+  const reason = $('kyc-reason').value.trim() || null;
+  const btn = action==='approve' ? $('kyc-approve-btn') : $('kyc-reject-btn');
+  btn.disabled=true;
+  try {
+    await api('POST', `/admin/kyc/${currentKYCId}/${action}`, { reason });
+    showToast(`KYC ${action}d successfully`,'success');
+    closeModal('kyc-modal');
+    loadKYC();
+    // refresh badge
+    loadDashboardBadges();
+  } catch(err) { showAlert('kyc-modal-alert', err.message); }
+  finally { btn.disabled=false; }
+}
+
+/* ════════════════════════════════════════════════════════════
+   TRANSACTIONS
+════════════════════════════════════════════════════════════ */
+$('tx-filter-btn').addEventListener('click', () => { txPage=1; loadTransactions(); });
+
+async function loadTransactions() {
+  const txType = $('tx-type-filter').value;
+  const qp = `page=${txPage}&page_size=20${txType?'&type='+txType:''}`;
+  const tbody = $('tx-tbody');
+  tbody.innerHTML = `<tr><td colspan="7"><div class="skeleton" style="height:200px;"></div></td></tr>`;
+  try {
+    const data = await api('GET', `/admin/wallet/transactions?${qp}`);
+    if (!data.items.length) {
+      tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="empty-icon">📋</div><p>No transactions found</p></div></td></tr>`;
+    } else {
+      tbody.innerHTML = data.items.map(t => `
+        <tr>
+          <td><span class="truncate" title="${t.transaction_id}">${shortId(t.transaction_id)}</span></td>
+          <td><span class="truncate" title="${t.user_id}">${shortId(t.user_id)}</span></td>
+          <td>${typeBadge(t.type)}</td>
+          <td style="font-weight:600;">${rupees(t.amount)}</td>
+          <td>${statusBadge(t.status)}</td>
+          <td style="color:var(--text2);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.description||'—'}</td>
+          <td style="color:var(--text2);">${fmtDate(t.created_at)}</td>
+        </tr>`).join('');
+    }
+    renderPagination('tx-pagination', txPage, Math.ceil(data.total/20), p=>{ txPage=p; loadTransactions(); });
+  } catch(err) { showToast(err.message,'error'); }
+}
+
+/* ════════════════════════════════════════════════════════════
+   DEPOSITS
+════════════════════════════════════════════════════════════ */
+async function loadDeposits() {
+  const tbody = $('deposits-tbody');
+  tbody.innerHTML = `<tr><td colspan="6"><div class="skeleton" style="height:200px;"></div></td></tr>`;
+  try {
+    const data = await api('GET', `/admin/wallet/deposits?page=${depPage}&page_size=20`);
+    if (!data.items.length) {
+      tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">💳</div><p>No deposits found</p></div></td></tr>`;
+    } else {
+      tbody.innerHTML = data.items.map(t => `
+        <tr>
+          <td><span class="truncate" title="${t.transaction_id}">${shortId(t.transaction_id)}</span></td>
+          <td><span class="truncate" title="${t.user_id}">${shortId(t.user_id)}</span></td>
+          <td style="font-weight:700;">${rupees(t.amount)}</td>
+          <td>${statusBadge(t.status)}</td>
+          <td style="color:var(--text2);font-size:12px;">${t.razorpay_order_id||'—'}</td>
+          <td style="color:var(--text2);">${fmtDate(t.created_at)}</td>
+        </tr>`).join('');
+    }
+    renderPagination('deposits-pagination', depPage, Math.ceil(data.total/20), p=>{ depPage=p; loadDeposits(); });
+  } catch(err) { showToast(err.message,'error'); }
+}
+
+/* ════════════════════════════════════════════════════════════
+   PAGINATION HELPER
+════════════════════════════════════════════════════════════ */
+function renderPagination(containerId, currentPage, totalPages, onPage) {
+  const c = $(containerId);
+  if (totalPages <= 1) { c.innerHTML=''; return; }
+  let html = `<button class="page-btn" ${currentPage===1?'disabled':''} onclick="(${onPage.toString()})(${currentPage-1})">‹</button>`;
+  const pages = [];
+  if (totalPages <= 7) { for(let i=1;i<=totalPages;i++) pages.push(i); }
+  else {
+    pages.push(1);
+    if (currentPage > 3) pages.push('…');
+    for(let i=Math.max(2,currentPage-1);i<=Math.min(totalPages-1,currentPage+1);i++) pages.push(i);
+    if (currentPage < totalPages-2) pages.push('…');
+    pages.push(totalPages);
+  }
+  pages.forEach(p => {
+    if (p==='…') html+=`<span class="page-info">…</span>`;
+    else html+=`<button class="page-btn ${p===currentPage?'active':''}" onclick="(${onPage.toString()})(${p})">${p}</button>`;
+  });
+  html+=`<button class="page-btn" ${currentPage===totalPages?'disabled':''} onclick="(${onPage.toString()})(${currentPage+1})">›</button>`;
+  html+=`<span class="page-info">Page ${currentPage} of ${totalPages}</span>`;
+  c.innerHTML = html;
+}
+
+/* ════════════════════════════════════════════════════════════
+   INIT
+════════════════════════════════════════════════════════════ */
+async function loadDashboardBadges() {
+  try {
+    const s = await api('GET', '/admin/wallet/statistics');
+    if (s.pending_withdrawals>0) { $('withdrawal-badge').textContent=s.pending_withdrawals; $('withdrawal-badge').style.display=''; }
+    else $('withdrawal-badge').style.display='none';
+    if (s.pending_kyc>0) { $('kyc-badge').textContent=s.pending_kyc; $('kyc-badge').style.display=''; }
+    else $('kyc-badge').style.display='none';
+  } catch(_) {}
+}
+
+function initApp() {
+  $('login-overlay').classList.add('hidden');
+  $('app').style.display='flex';
+  // Try to get admin info from token
+  try {
+    const parts = TOKEN.split('.');
+    const payload = JSON.parse(atob(parts[1]));
+    const uid = payload.sub || '';
+    $('admin-username').textContent = uid.slice(0,8)+'…' || 'Admin';
+    $('admin-avatar').textContent = 'A';
+    $('admin-role').textContent = 'Administrator';
+  } catch(_) {}
+  loadDashboard();
+  loadDashboardBadges();
+}
+
+// Auto-login if token exists
+if (TOKEN) { initApp(); } else { $('login-overlay').classList.remove('hidden'); }
+
+// Close modals on backdrop click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => { if(e.target===overlay) overlay.classList.add('hidden'); });
+});
+</script>
+</body>
+</html>

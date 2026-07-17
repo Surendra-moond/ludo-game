@@ -1,0 +1,56 @@
+com.ludogame.wallet.app-activity-1.13.0-0 C:\Users\surendra moond\.gradle\caches\8.13\transforms\0247e8a28fa35d997c2952a8adb0bd5f\transformed\activity-1.13.0\res
+com.ludogame.wallet.app-tracing-1.2.0-1 C:\Users\surendra moond\.gradle\caches\8.13\transforms\08e5012bcd6f489257e5c3debf584d27\transformed\tracing-1.2.0\res
+com.ludogame.wallet.app-foundation-2 C:\Users\surendra moond\.gradle\caches\8.13\transforms\09137cf2a97f65259cdeda5e53fb5260\transformed\foundation\res
+com.ludogame.wallet.app-navigation-compose-release-3 C:\Users\surendra moond\.gradle\caches\8.13\transforms\0916b2484246a10978aa31572465e863\transformed\navigation-compose-release\res
+com.ludogame.wallet.app-savedstate-ktx-1.4.0-4 C:\Users\surendra moond\.gradle\caches\8.13\transforms\14f47ea040f5569e1cdd9cf502112e79\transformed\savedstate-ktx-1.4.0\res
+com.ludogame.wallet.app-core-ktx-1.18.0-5 C:\Users\surendra moond\.gradle\caches\8.13\transforms\160de8d50b77e9082ab308c28d972fe6\transformed\core-ktx-1.18.0\res
+com.ludogame.wallet.app-hilt-lifecycle-viewmodel-1.3.0-6 C:\Users\surendra moond\.gradle\caches\8.13\transforms\23d2822364b689409be2924768f3c5c4\transformed\hilt-lifecycle-viewmodel-1.3.0\res
+com.ludogame.wallet.app-navigationevent-7 C:\Users\surendra moond\.gradle\caches\8.13\transforms\24af075883c426fc068026d10323359a\transformed\navigationevent\res
+com.ludogame.wallet.app-graphics-path-1.0.1-8 C:\Users\surendra moond\.gradle\caches\8.13\transforms\25a531f0dc001b046fee30c49dfcc512\transformed\graphics-path-1.0.1\res
+com.ludogame.wallet.app-runtime-saveable-9 C:\Users\surendra moond\.gradle\caches\8.13\transforms\29eed205d837612c23d231177c1e018f\transformed\runtime-saveable\res
+com.ludogame.wallet.app-lifecycle-livedata-core-ktx-2.10.0-10 C:\Users\surendra moond\.gradle\caches\8.13\transforms\2f5cd4d55282b459d1967c44da27dc81\transformed\lifecycle-livedata-core-ktx-2.10.0\res
+com.ludogame.wallet.app-lifecycle-livedata-2.10.0-11 C:\Users\surendra moond\.gradle\caches\8.13\transforms\31ddeb05dbad57c08d1f34dceeb65acb\transformed\lifecycle-livedata-2.10.0\res
+com.ludogame.wallet.app-lifecycle-viewmodel-12 C:\Users\surendra moond\.gradle\caches\8.13\transforms\3a021b597bc63cd25273a4097c5e5b50\transformed\lifecycle-viewmodel\res
+com.ludogame.wallet.app-material3-13 C:\Users\surendra moond\.gradle\caches\8.13\transforms\3ee36b019efc796a5ea6700f0755a0a9\transformed\material3\res
+com.ludogame.wallet.app-exifinterface-1.4.1-14 C:\Users\surendra moond\.gradle\caches\8.13\transforms\47dff03d59a444ae36f4afd10d77e9b8\transformed\exifinterface-1.4.1\res
+com.ludogame.wallet.app-appcompat-resources-1.7.1-15 C:\Users\surendra moond\.gradle\caches\8.13\transforms\4a3657b3be41a4dc1a91e55b81c2f262\transformed\appcompat-resources-1.7.1\res
+com.ludogame.wallet.app-navigation-common-release-16 C:\Users\surendra moond\.gradle\caches\8.13\transforms\4d65d49a178ebfd349ba959a54058252\transformed\navigation-common-release\res
+com.ludogame.wallet.app-material-icons-extended-release-17 C:\Users\surendra moond\.gradle\caches\8.13\transforms\56efcc0bd2ae674fae23b81d882d6ade\transformed\material-icons-extended-release\res
+com.ludogame.wallet.app-emoji2-1.4.0-18 C:\Users\surendra moond\.gradle\caches\8.13\transforms\5743a67d45103771d2229f70401dbaf7\transformed\emoji2-1.4.0\res
+com.ludogame.wallet.app-savedstate-19 C:\Users\surendra moond\.gradle\caches\8.13\transforms\596e31cedaac60dbe30cd6e09ca365dd\transformed\savedstate\res
+com.ludogame.wallet.app-core-viewtree-1.0.0-20 C:\Users\surendra moond\.gradle\caches\8.13\transforms\607821985fac570fb6042beb0b275e50\transformed\core-viewtree-1.0.0\res
+com.ludogame.wallet.app-hilt-lifecycle-viewmodel-compose-1.3.0-21 C:\Users\surendra moond\.gradle\caches\8.13\transforms\60dae0f1a4b280cb55480f68bf21954d\transformed\hilt-lifecycle-viewmodel-compose-1.3.0\res
+com.ludogame.wallet.app-material-icons-core-release-22 C:\Users\surendra moond\.gradle\caches\8.13\transforms\63c95d7145dc579702c85b26424fe247\transformed\material-icons-core-release\res
+com.ludogame.wallet.app-activity-ktx-1.13.0-23 C:\Users\surendra moond\.gradle\caches\8.13\transforms\6e4c7fc3136f3a3df71317a2f5c27eef\transformed\activity-ktx-1.13.0\res
+com.ludogame.wallet.app-coil-core-release-24 C:\Users\surendra moond\.gradle\caches\8.13\transforms\6f1bae6af67787af0ced0f9f18ce32ab\transformed\coil-core-release\res
+com.ludogame.wallet.app-lifecycle-livedata-core-2.10.0-25 C:\Users\surendra moond\.gradle\caches\8.13\transforms\7a74745ff2e25be1aadcfcb4dbac7831\transformed\lifecycle-livedata-core-2.10.0\res
+com.ludogame.wallet.app-datastore-release-26 C:\Users\surendra moond\.gradle\caches\8.13\transforms\7fdb1e370d4e6502298ea6231c6156d4\transformed\datastore-release\res
+com.ludogame.wallet.app-ui-tooling-27 C:\Users\surendra moond\.gradle\caches\8.13\transforms\8786dbdceaf087d273049804fd3b452f\transformed\ui-tooling\res
+com.ludogame.wallet.app-lifecycle-process-2.10.0-28 C:\Users\surendra moond\.gradle\caches\8.13\transforms\8c26f060cb5adb508d4a2407d565e2ed\transformed\lifecycle-process-2.10.0\res
+com.ludogame.wallet.app-profileinstaller-1.4.1-29 C:\Users\surendra moond\.gradle\caches\8.13\transforms\98badf4c55612dbdf0ca9cc618dd3651\transformed\profileinstaller-1.4.1\res
+com.ludogame.wallet.app-window-1.5.0-30 C:\Users\surendra moond\.gradle\caches\8.13\transforms\9960535a0e4167b90b8061ebd0b5c3aa\transformed\window-1.5.0\res
+com.ludogame.wallet.app-hilt-navigation-compose-1.3.0-31 C:\Users\surendra moond\.gradle\caches\8.13\transforms\a8e03d468ae12742be32c8f869221092\transformed\hilt-navigation-compose-1.3.0\res
+com.ludogame.wallet.app-navigation-runtime-release-32 C:\Users\surendra moond\.gradle\caches\8.13\transforms\af3815d8e37df50fae0a4ed2e30cd3f3\transformed\navigation-runtime-release\res
+com.ludogame.wallet.app-ui-graphics-33 C:\Users\surendra moond\.gradle\caches\8.13\transforms\b69bbb4c098e6900ced162f6924344b4\transformed\ui-graphics\res
+com.ludogame.wallet.app-transition-1.6.0-34 C:\Users\surendra moond\.gradle\caches\8.13\transforms\bf4af8e59fbd90f53cf013b0d2ff1a2e\transformed\transition-1.6.0\res
+com.ludogame.wallet.app-ui-text-35 C:\Users\surendra moond\.gradle\caches\8.13\transforms\c0143459065d3dd833f07a848761be05\transformed\ui-text\res
+com.ludogame.wallet.app-core-runtime-2.2.0-36 C:\Users\surendra moond\.gradle\caches\8.13\transforms\c20575a2e549d752c0320022a874a537\transformed\core-runtime-2.2.0\res
+com.ludogame.wallet.app-fragment-1.5.1-37 C:\Users\surendra moond\.gradle\caches\8.13\transforms\c3e019cc478ba6f42c86810d416fa7b9\transformed\fragment-1.5.1\res
+com.ludogame.wallet.app-datastore-core-release-38 C:\Users\surendra moond\.gradle\caches\8.13\transforms\c7da64c079682ad0ec3acc9bff4aee9a\transformed\datastore-core-release\res
+com.ludogame.wallet.app-startup-runtime-1.1.1-39 C:\Users\surendra moond\.gradle\caches\8.13\transforms\d49f5d354817bbfc68c529e20521e5c2\transformed\startup-runtime-1.1.1\res
+com.ludogame.wallet.app-activity-compose-1.13.0-40 C:\Users\surendra moond\.gradle\caches\8.13\transforms\d9946bc2206e3d8b64783a5084c5958d\transformed\activity-compose-1.13.0\res
+com.ludogame.wallet.app-lifecycle-runtime-41 C:\Users\surendra moond\.gradle\caches\8.13\transforms\ddccdc00af287f04e648ae736e17d3df\transformed\lifecycle-runtime\res
+com.ludogame.wallet.app-lifecycle-viewmodel-ktx-2.10.0-42 C:\Users\surendra moond\.gradle\caches\8.13\transforms\dec7a655b7c53a1fdcfe0e07cdeb9bae\transformed\lifecycle-viewmodel-ktx-2.10.0\res
+com.ludogame.wallet.app-annotation-experimental-1.4.1-43 C:\Users\surendra moond\.gradle\caches\8.13\transforms\df17a97b708cb6fbc678e0159b569c09\transformed\annotation-experimental-1.4.1\res
+com.ludogame.wallet.app-ui-44 C:\Users\surendra moond\.gradle\caches\8.13\transforms\ebd7698ba7f64ec3a0e8ae221d32107c\transformed\ui\res
+com.ludogame.wallet.app-core-1.18.0-45 C:\Users\surendra moond\.gradle\caches\8.13\transforms\f8aa01343fbeb95b0f3aba321212b757\transformed\core-1.18.0\res
+com.ludogame.wallet.app-datastore-preferences-release-46 C:\Users\surendra moond\.gradle\caches\8.13\transforms\fa8110fb6c1fbf318d85fa9bc2fee649\transformed\datastore-preferences-release\res
+com.ludogame.wallet.app-customview-poolingcontainer-1.0.0-47 C:\Users\surendra moond\.gradle\caches\8.13\transforms\ff2793766f8d1a04e688d0295a203f0d\transformed\customview-poolingcontainer-1.0.0\res
+com.ludogame.wallet.app-pngs-48 C:\Users\surendra moond\OneDrive\Documents\ludo game\android\app\build\generated\res\pngs\debug
+com.ludogame.wallet.app-resValues-49 C:\Users\surendra moond\OneDrive\Documents\ludo game\android\app\build\generated\res\resValues\debug
+com.ludogame.wallet.app-updated_navigation_xml-50 C:\Users\surendra moond\OneDrive\Documents\ludo game\android\app\build\generated\updated_navigation_xml\debug
+com.ludogame.wallet.app-packageDebugResources-51 C:\Users\surendra moond\OneDrive\Documents\ludo game\android\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.ludogame.wallet.app-packageDebugResources-52 C:\Users\surendra moond\OneDrive\Documents\ludo game\android\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.ludogame.wallet.app-debug-53 C:\Users\surendra moond\OneDrive\Documents\ludo game\android\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.ludogame.wallet.app-debug-54 C:\Users\surendra moond\OneDrive\Documents\ludo game\android\app\src\debug\res
+com.ludogame.wallet.app-main-55 C:\Users\surendra moond\OneDrive\Documents\ludo game\android\app\src\main\res

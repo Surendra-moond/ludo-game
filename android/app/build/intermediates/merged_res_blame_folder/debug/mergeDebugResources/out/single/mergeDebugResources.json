@@ -1,0 +1,6 @@
+[
+    {
+        "merged": "com.ludogame.wallet.app-debug-52:/xml_file_paths.xml.flat",
+        "source": "com.ludogame.wallet.app-main-54:/xml/file_paths.xml"
+    }
+]

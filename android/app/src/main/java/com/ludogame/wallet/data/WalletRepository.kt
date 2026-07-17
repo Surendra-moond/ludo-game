@@ -1,0 +1,4 @@
+package com.ludogame.wallet.data
+import javax.inject.Inject
+interface WalletRepository { suspend fun wallet():WalletDto; suspend fun history():List<TransactionDto>; suspend fun createDepositOrder(amount:String):DepositOrderDto; suspend fun withdrawals():List<WithdrawalDto>; suspend fun createWithdrawal(amount:String):WithdrawalDto }
+class NetworkWalletRepository @Inject constructor(private val api:WalletApi):WalletRepository { override suspend fun wallet()=api.wallet(); override suspend fun history()=api.history().items; override suspend fun createDepositOrder(amount:String)=api.createDepositOrder(DepositOrderRequest(amount)); override suspend fun withdrawals()=api.withdrawals().items; override suspend fun createWithdrawal(amount:String)=api.createWithdrawal(WithdrawalRequestDto(amount)) }
