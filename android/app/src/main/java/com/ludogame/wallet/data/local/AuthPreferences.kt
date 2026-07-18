@@ -20,21 +20,28 @@ class AuthPreferences @Inject constructor(
 ) {
     companion object {
         private val JWT_TOKEN_KEY = stringPreferencesKey("jwt_token")
+        private val REFRESH_TOKEN_KEY = stringPreferencesKey("refresh_token")
     }
 
     val jwtToken: Flow<String?> = context.dataStore.data.map { preferences ->
         preferences[JWT_TOKEN_KEY]
     }
 
-    suspend fun saveToken(token: String) {
+    val refreshToken: Flow<String?> = context.dataStore.data.map { preferences ->
+        preferences[REFRESH_TOKEN_KEY]
+    }
+
+    suspend fun saveTokens(accessToken: String, refreshToken: String) {
         context.dataStore.edit { preferences ->
-            preferences[JWT_TOKEN_KEY] = token
+            preferences[JWT_TOKEN_KEY] = accessToken
+            preferences[REFRESH_TOKEN_KEY] = refreshToken
         }
     }
 
-    suspend fun clearToken() {
+    suspend fun clearTokens() {
         context.dataStore.edit { preferences ->
             preferences.remove(JWT_TOKEN_KEY)
+            preferences.remove(REFRESH_TOKEN_KEY)
         }
     }
 }

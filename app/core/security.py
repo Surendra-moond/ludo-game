@@ -18,4 +18,23 @@ def verify_password(password: str, password_hash: str) -> bool:
 def create_access_token(subject: str) -> str:
     settings = get_settings()
     expires_at = datetime.now(timezone.utc) + timedelta(minutes=settings.access_token_expire_minutes)
-    return jwt.encode({"sub": subject, "exp": expires_at}, settings.secret_key.get_secret_value(), JWT_ALGORITHM)
+    return jwt.encode(
+        {"sub": subject, "exp": expires_at, "type": "access"},
+        settings.secret_key.get_secret_value(),
+        JWT_ALGORITHM,
+    )
+
+
+def create_refresh_token(subject: str) -> str:
+    settings = get_settings()
+    expires_at = datetime.now(timezone.utc) + timedelta(minutes=settings.refresh_token_expire_minutes)
+    return jwt.encode(
+        {"sub": subject, "exp": expires_at, "type": "refresh"},
+        settings.secret_key.get_secret_value(),
+        JWT_ALGORITHM,
+    )
+
+
+def decode_jwt(token: str) -> dict[str, str]:
+    settings = get_settings()
+    return jwt.decode(token, settings.secret_key.get_secret_value(), algorithms=[JWT_ALGORITHM])

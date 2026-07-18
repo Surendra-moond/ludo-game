@@ -23,6 +23,20 @@ class UserResponse(BaseModel):
     username: str
 
 
+class SendOtpRequest(BaseModel):
+    phone_number: str
+
+
+class VerifyOtpRequest(BaseModel):
+    phone_number: str
+    code: str
+
+
+class RefreshTokenRequest(BaseModel):
+    refresh_token: str
+
+
 class TokenResponse(BaseModel):
     access_token: str
+    refresh_token: str
     token_type: str = "bearer"

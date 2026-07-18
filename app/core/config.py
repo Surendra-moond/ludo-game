@@ -15,6 +15,9 @@ class Settings(BaseSettings):
     database_url: str
     secret_key: SecretStr = Field(min_length=32)
     access_token_expire_minutes: int = Field(default=60, ge=1, le=1440)
+    refresh_token_expire_minutes: int = Field(default=1440, ge=1, le=43200)
+    otp_code_expire_minutes: int = Field(default=5, ge=1, le=60)
+    otp_max_requests_per_hour: int = Field(default=3, ge=1, le=20)
     cors_origins: list[AnyHttpUrl] = []
     rate_limit: str = "60/minute"
     log_level: str = "INFO"

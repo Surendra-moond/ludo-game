@@ -14,6 +14,9 @@ class UserRepository:
     async def get_by_username(self, username: str) -> User | None:
         return await self.session.scalar(select(User).where(User.username == username))
 
+    async def get_by_phone(self, phone_number: str) -> User | None:
+        return await self.session.scalar(select(User).where(User.phone_number == phone_number))
+
     async def get_by_id(self, user_id: UUID) -> User | None:
         return await self.session.get(User, user_id)
 
